@@ -1,0 +1,226 @@
+.footer {
+  background-color: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+  padding: 2rem 1rem 1rem;
+  font-family: 'Segoe UI', sans-serif;
+  color: #1f2937;
+}
+
+.footer-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.footer-brand {
+  flex: 1 1 250px;
+}
+
+.footer-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: #1f2937;
+}
+
+.logo-highlight {
+  font-size: 1.5rem;
+  color: #facc15;
+}
+
+.footer-text {
+  font-size: 0.95rem;
+  color: #6b7280;
+  max-width: 300px;
+}
+
+.social-icons {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.social-icons a {
+  width: 24px;
+  color: gold;
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+
+.social-icons a:hover {
+  transform: scale(1.2);
+}
+
+.footer-links {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  flex: 2 1 500px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-column h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.footer-column a {
+  text-decoration: none;
+  color: #374151;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: #facc15;
+}
+
+.footer-bottom {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #9ca3af;
+  position: relative;
+}
+
+.back-to-top {
+  position: absolute;
+  right: 1rem;
+  top: -1.5rem;
+  background: #facc15;
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.back-to-top:hover {
+  background: #eab308;
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    position: static;
+    margin-top: 3rem;
+  }
+
+  .back-to-top {
+    position: static;
+    margin: 1rem auto 0;
+    display: inline-block;
+  }
+}
+
+/* .newsletter-section{
+  margin-left: -300px;
+} */
+
+.subscribe-form {
+    display: flex;
+    width: 100%;
+    /* border-radius: var(--border-radius-md); */
+    overflow: hidden;
+    margin-left: -20px;
+}
+
+.subscribe-form input {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid #ccc;
+    background-color: #f9fafb;
+    height: 50px;
+    color: var(--text-light-heading);
+    font-size: 0.9rem;
+    outline: none;
+    border-top-left-radius: var(--border-radius-lg);
+    border-bottom-left-radius: var(--border-radius-lg);
+}
+
+.subscribe-form input::placeholder {
+    color: var(--input-placeholder);
+}
+
+.subscribe-form button {
+    background-color: var(--tertiary);
+    color: var(--text-light-heading); /* White text on blue button */
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+    border-top-right-radius: var(--border-radius-lg);
+    border-bottom-right-radius: var(--border-radius-lg);
+    white-space: nowrap;
+    height: 50px;
+}
+
+.subscribe-form button:hover {
+    background-color: var(--accent-blue-hover);
+}
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .footer-top-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Auto-fit columns */
+        gap: var(--spacing-lg);
+        text-align: center; /* Center content in columns */
+    }
+
+    .footer-brand-contact {
+        align-items: center; /* Center content for brand/contact */
+        grid-column: 1 / -1; /* Make it span full width on smaller screens */
+        text-align: center;
+    }
+    .contact-info p {
+        justify-content: center; /* Center contact info icons and text */
+    }
+
+    .footer-column ul {
+        align-items: center; /* Center list items */
+    }
+
+    .footer-newsletter-social {
+        align-items: center;
+        grid-column: 1 / -1; /* Make it span full width */
+    }
+
+    .subscribe-form {
+        max-width: 320px; /* Constrain width of form */
+        margin: 0 auto; /* Center the form */
+    }
+
+    .follow-on-section {
+        justify-content: center; /* Center social icons */
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        text-align: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-top-grid {
+        grid-template-columns: 1fr; /* Stack all columns vertically */
+    }
+    .footer-newsletter-social {
+        gap: var(--spacing-md);
+    }
+    .social-icons {
+        justify-content: center;
+    }
+}

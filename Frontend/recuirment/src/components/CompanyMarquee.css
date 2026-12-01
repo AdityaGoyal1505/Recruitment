@@ -1,0 +1,96 @@
+.marquee-container {
+  overflow: hidden;
+  width: 100%;
+  padding: 0 0;
+  position: relative;
+  margin-bottom: 50px;
+  margin-top: -20px;
+}
+
+.marquee-head h1{
+    text-align: center;
+    color: var(--text-primary);
+    font-size: 2.1rem;
+    margin-bottom: 20px;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 32px;
+  animation: scrollLoop 20s linear infinite;
+}
+
+.marquee-head {
+  position: relative;
+  display: flex;
+  justify-content: flex-end; /* push button to right */
+  align-items: center;
+  height: 60px; /* adjust as needed */
+  margin-bottom: var(--spacing-lg);
+}
+
+.marquee-head h1 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 2.1rem;
+  text-align: center;
+}
+
+.recruiter {
+  background-color: var(--tertiary);
+  color: var(--primary);
+  font-weight: 600;
+  display: inline-flex;
+  margin-right: 20px;
+  align-items: center;
+  justify-content: center;
+  gap:2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-size: 0.9rem;
+  padding: 9px 21.6px;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+.recruiter:hover{
+    background-color: var(--secondary);
+    color: var(--tertiary);
+}
+
+.recruiter svg{
+    width: 17px;
+    height: 17px;
+}
+
+.marquee-subtitle {
+  text-align: center;
+  align-items: center;
+  color: gray;
+  font-size: 1rem;
+  margin-top: -30px;
+  font-style: italic;
+}
+
+.company-card {
+  flex: 0 0 auto;
+  padding: 10px 15px;
+  color: var(--text-secondary);
+  border-radius: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: 1.05rem;
+}
+
+@keyframes scrollLoop {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

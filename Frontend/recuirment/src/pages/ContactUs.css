@@ -1,0 +1,213 @@
+/* src/pages/ContactUs.css */
+
+/* General page wrapper for padding and background */
+.contact-us-page-wrapper {
+  background-color: var(--background-light, #f8f9fa); /* Light background */
+  padding: var(--spacing-xxl, 40px) var(--spacing-lg, 20px);
+  min-height: calc(100vh - var(--header-height, 60px) - var(--footer-height, 60px));
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Center vertically */
+}
+
+/* Main container for the two-column layout */
+.contact-us-container {
+  display: flex;
+  background-color: var(--text-light, #ffffff); /* White background for the card */
+  border-radius: var(--border-radius-lg, 12px);
+  box-shadow: var(--shadow-medium, 0 4px 15px rgba(0, 0, 0, 0.15));
+  overflow: hidden; /* Ensures image and form stay within rounded corners */
+  max-width: 1000px; /* Max width for the entire section */
+  width: 100%;
+}
+
+/* Left Image Section */
+.contact-image-section {
+  flex: 1; /* Takes equal space initially */
+  min-width: 350px; /* Minimum width for the image section */
+  background-color: var(--primary-bg, #2c3e50); /* Fallback background if image fails */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-main-image {
+  width: 100%;
+  height: 100%; /* Make image fill its container */
+  object-fit: cover; /* Cover the area, cropping if necessary */
+  display: block;
+}
+
+/* Right Form Section */
+.contact-form-section {
+  flex: 1; /* Takes equal space initially */
+  padding: var(--spacing-xxl, 40px);
+  color: var(--text-dark, #333);
+}
+
+.contact-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary-bg, #2c3e50);
+  margin-top: 0;
+  margin-bottom: var(--spacing-md, 16px);
+}
+
+.contact-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-gray, #666);
+  margin-bottom: var(--spacing-xl, 24px);
+}
+
+/* Form Styling */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md, 16px);
+}
+
+.form-group {
+  margin-bottom: var(--spacing-xs, 8px); /* Adjust spacing between fields */
+}
+
+.form-group-row {
+  display: flex;
+  gap: var(--spacing-md, 16px);
+}
+
+.form-group-row .form-group {
+  flex: 1; /* Makes inputs in a row take equal space */
+  margin-bottom: 0; /* Remove extra margin for row items */
+}
+
+.form-group label.sr-only { /* Visually hidden labels for accessibility */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"],
+.contact-form textarea {
+  width: 100%;
+  padding: var(--spacing-sm, 12px) var(--spacing-md, 16px);
+  border: 1px solid var(--border-color, #ccc);
+  border-radius: var(--border-radius-md, 8px);
+  font-size: 1rem;
+  color: var(--text-dark, #333);
+  background-color: var(#f9f9f9);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--text-gray, #999);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--tertiary, #FFC107);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.2);
+}
+
+.contact-form textarea {
+  resize: vertical; /* Allow vertical resizing */
+  min-height: 100px; 
+  width: 90%;
+}
+
+.submit-button {
+  background-color: var(--primary); /* Dark button background */
+  color: var(--text-light, #ffffff);
+  padding: var(--spacing-md, 16px) var(--spacing-xl, 24px);
+  border-radius: var(--border-radius-md, 8px);
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+  width: auto; /* Auto width based on content */
+  align-self:flex-start; /* Align button to the left */
+  margin-top: var(--spacing-md, 16px);
+}
+
+.submit-button:hover {
+  background-color: var(--secondary, #4a6572);
+}
+
+/* Form Status Messages */
+.form-status {
+  margin-top: var(--spacing-md, 16px);
+  padding: var(--spacing-sm, 12px);
+  border-radius: var(--border-radius-md, 8px);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.success-message {
+  background-color: #d4edda; /* Light green */
+  color: #155724; /* Dark green */
+  border: 1px solid #c3e6cb;
+}
+
+.error-message {
+  background-color: #f8d7da; /* Light red */
+  color: #721c24; /* Dark red */
+  border: 1px solid #f5c6cb;
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .contact-us-container {
+    flex-direction: column; /* Stack image and form vertically */
+    max-width: 500px; /* Adjust max-width for stacked layout */
+  }
+
+  .contact-image-section {
+    min-width: unset; /* Remove min-width */
+    height: 250px; /* Fixed height for image when stacked */
+  }
+
+  .contact-form-section {
+    padding: var(--spacing-xl, 24px);
+  }
+
+  .contact-title {
+    font-size: 2rem;
+  }
+
+  .form-group-row {
+    flex-direction: column; /* Stack email and phone vertically */
+    gap: 0; /* Remove gap when stacked */
+  }
+
+  .form-group-row .form-group {
+    margin-bottom: var(--spacing-md, 16px); /* Add back margin for stacked inputs */
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-us-page-wrapper {
+    padding: var(--spacing-lg, 20px);
+  }
+  .contact-form-section {
+    padding: var(--spacing-lg, 20px);
+  }
+  .contact-title {
+    font-size: 1.8rem;
+  }
+  .submit-button {
+    width: 100%; /* Full width button on small screens */
+    align-self: stretch;
+  }
+}
